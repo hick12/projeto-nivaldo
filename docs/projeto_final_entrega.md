@@ -489,15 +489,36 @@ em escala 2×.
 | `22_projeto_final_mobile.png` | `/projeto-final` (390×844) | A página no celular |
 | `23_projeto_final_mobile_indice.png` | `/projeto-final` (390×844) | O índice lateral aberto no celular |
 
-### Prints a refazer em produção
+### Prints colhidos na URL pública
 
-Os acima foram capturados no ambiente de desenvolvimento. Depois do
-deploy, vale refazer pelo menos estes quatro na URL pública, para o
-relatório mostrar a loja no ar:
+Os numerados de 01 a 26 foram capturados no ambiente de
+desenvolvimento. Estes dois são da **loja publicada**, depois do deploy:
+
+| Arquivo | URL | O que comprova |
+|---|---|---|
+| `27_producao_capa.png` | `https://nivaldo.felipefurlan.com.br/projeto-final` | O relatório navegável no ar, com as 12 seções e o índice lateral |
+| `28_producao_indicadores.png` | idem, seção 2 | **Os indicadores lendo o banco de produção ao vivo**, com a hora da leitura visível no rodapé do bloco |
+
+Medido no Chromium contra a URL pública, em 30/11/2026:
+
+```
+/projeto-final    12 seções no índice · 7 componentes montados
+                  0 blocos com dado faltando
+                  0 violações de CSP · 0 erros de página
+                  indicadores: 30 pedidos · 90 cafés vendidos
+                               12 no catálogo · 33 de 33 conciliados
+
+/apresentacao     12 slides · 0 violações de CSP
+                  0 atributos style= no HTML servido
+```
+
+O `33 de 33` do cartão de conciliação é o indicador central do trabalho,
+lido do banco de produção no momento em que a página abriu — não um
+número escrito na página.
+
+### Ainda por refazer em produção
 
 - `/painel` como gestor, com os dados de produção
-- `/projeto-final`, com os indicadores ao vivo de produção
-- `/health`
 - `/api/dashboard` sem login, mostrando o **401**
 
 Os prints das atividades anteriores continuam em `docs/capturas/`.
