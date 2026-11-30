@@ -646,15 +646,15 @@ reais, coladas do terminal.
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-8.3.4, pluggy-1.7.0
 rootdir: /home/user/projeto-nivaldo
-collected 113 items
+collected 117 items
 
 tests/test_api.py ...........................                            [ 23%]
-tests/test_checkout.py ............                                      [ 34%]
-tests/test_painel.py ..........................                          [ 57%]
-tests/test_producao.py ...........................                       [ 81%]
+tests/test_checkout.py ................                                  [ 36%]
+tests/test_painel.py ..........................                          [ 58%]
+tests/test_producao.py ...........................                       [ 82%]
 tests/test_seguranca.py .....................                            [100%]
 
-============================= 113 passed in 8.16s ==============================
+============================= 117 passed in 9.54s ==============================
 ```
 
 Os três arquivos novos cobrem o que o manual cobra nesta entrega.
