@@ -486,9 +486,39 @@ curl -s -o /dev/null -w "%{http_code}\n" https://nivaldo.felipefurlan.com.br/api
 | `/api/dashboard` **sem login** | **401** — é o controle de acesso funcionando | ✓ 401 |
 | `/api/pedidos` sem login | **401** | ✓ 401 |
 | `/painel` sem login | **302** para o login | ✓ 302 |
-| `/painel` como cliente comum | **403** | pendente — exige sessão |
+| `/painel` como cliente comum | **403** | ✓ 403 — verificado em 02/12/2026 |
 | `/painel` como gestor | **200**, com os sete indicadores | pendente — exige a conta de gestor |
 | `/projeto-final` | **200**, com os indicadores ao vivo lendo de produção | ✓ 200 |
+
+### 9.4 Complemento colhido em 02/12/2026
+
+Com a loja no ar, a linha do cliente comum deixou de ser pendência. A
+credencial de demonstração publicada no README foi usada contra a URL
+pública:
+
+```
+login como ana.braganca@exemplo.com      -> entrou (200)
+GET /painel com essa sessão              -> 403   (não é gestor)
+GET /api/pedidos com essa sessão         -> cliente_id=11, 4 pedidos PRÓPRIOS
+```
+
+Três coisas ficam provadas de uma vez: a credencial do README funciona de
+verdade, o papel de gestor barra quem não está em `ADMIN_EMAILS` mesmo com
+sessão válida, e `/api/pedidos` devolve só os pedidos daquele cliente.
+
+Estado da loja no mesmo momento:
+
+```
+/                200      /painel          302   (sem sessão)
+/health          200      /api/dashboard   401   (sem login)
+/projeto-final   200      /api/resumo      200
+/apresentacao    200      banco            ok
+
+conciliação: 31 de 31 · 12 cafés no catálogo · 78 cafés vendidos
+```
+
+**A única linha ainda pendente é `/painel` como gestor**, e ela depende de
+a conta de gestor existir — ver a seção 11.
 
 Resultado local equivalente, já verificado:
 
